@@ -1,0 +1,50 @@
+MOON KNIGHT GAME - STM32 System Workbench / USART2 / NUCLEO-L476RG
+
+This folder is your myUSART2app boilerplate with ONLY user-code sections
+of Core/Src/main.c modified, plus 3 Moon Knight source files.
+The original CubeMX-generated hardware initialization is preserved.
+
+INSTALL:
+1. Extract this ZIP somewhere like Documents\STM32Projects (not over your original).
+2. System Workbench: File > Import > General > Existing Projects into Workspace.
+3. Choose the EXTRACTED parent folder, select myUSART2app; import.
+   If your original project is already imported, rename it or close/remove
+   the old workspace project first (do not delete original files).
+4. Project > Clean; Project > Build Project. Check for 0 errors.
+5. Debug/Run on your NUCLEO-L476RG board with USB connected.
+6. Connect your serial terminal to the ST-LINK Virtual COM port at
+   115200 baud, 8 data bits, no parity, 1 stop bit, no flow control.
+7. Press the board RESET button to see the start screen.
+
+TYPE commands into terminal and PRESS ENTER:
+1 = Start
+2 = Continue (after returning to menu)
+3 = Quit
+4 1 = select Marc | 4 2 Steven | 4 3 Jake
+5 1 = Easy | 5 2 Hard
+6 1 = move back | 6 2 = move forward
+7 1 = inspect weapon | 7 2 = inspect clue
+8 = Talk
+9 = Inventory
+10 = enter puzzle; 10 2 = choose answer 2; 10 3 = choose answer 3
+11 = Attack | 12 = Defend | 13 = Back
+14 1 = Freedom | 14 2 = Avatar | 14 3 = Darkness
+15 = Status | 16 = Return to main menu
+
+EXAMPLE RUN:
+1, 4 1, 5 1, 7 1, 13, 6 2, 8, 13, 10, 10 2, 13,
+6 2, 7 1, 13, 10, 10 3, 13, 6 2, 10, 10 2,
+11 (repeat until victory), 14 1.
+
+WARNING: Not tested on physical board in this environment. Uses
+UART receive interrupt (USART2) and blocking output.
+Continue is a RAM-only save, not persistent after reset/power loss.
+
+DIALOGUE UPDATE (Nov 28, 2026)
+- Original Moon Knight-inspired taunts and character-specific combat replies.
+- Enemy taunts alternate as combat turns progress.
+- Item pickups, solved puzzles, wrong answers and boss victory have dialogue.
+- Commands, USART2 setup, ARM Assembly damage routine remain unchanged.
+- To update an existing project: back up the project, replace
+  Core/Src/moon_knight.c with the updated file, Clean, Build, Debug,
+  Resume (F8), and reset the board with PuTTY COM6 at 115200 baud.
